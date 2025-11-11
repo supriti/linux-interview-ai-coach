@@ -12,4 +12,4 @@ chroma_db/
 *.safetensors
 
 # Documentation (optional, if you have huge documents that don't need to be tracked)
-# data/
+data/

@@ -14,17 +14,18 @@ print("Starting RAG Indexing Process...")
 print("\n[STEP 1/4] Configuring LLM and Embedding Models...")
 
 # Note: Ensure the Ollama server (Ollama.app) is running on your Mac.
-OLLAMA_MODEL = "mistral"
+# FINAL CORRECTED MODEL: Switched to phi3:3.8b for stability and availability.
+OLLAMA_MODEL = "phi3:3.8b"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 CHUNK_SIZE = 1024
 
 try:
-    # Set the LLM to use the Mistral model pulled earlier
-    Settings.llm = Ollama(model=OLLAMA_MODEL, request_timeout=120.0)
-    print(f"   -> LLM set to Ollama Model: {OLLAMA_MODEL}")
+    # Set the LLM to use the Phi-3 model
+    Settings.llm = Ollama(model=OLLAMA_MODEL, request_timeout=300.0)
+    print(f"   -> LLM set to Ollama Model: {OLLAMA_MODEL} (Timeout: 300s)")
 except Exception as e:
     print(f"   ❌ FATAL ERROR: Could not connect to Ollama server or find model '{OLLAMA_MODEL}'.")
-    print("      Please ensure Ollama.app is running and you have run 'ollama pull mistral'.")
+    print(f"      Please ensure Ollama.app is running and you have run 'ollama pull {OLLAMA_MODEL}'.")
     exit()
 
 try:
