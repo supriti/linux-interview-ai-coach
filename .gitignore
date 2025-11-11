@@ -1,0 +1,15 @@
+venv/
+venv_311/
+
+# Database
+chroma_db/
+
+# Streamlit Cache
+.streamlit/
+
+# Large Language Models
+*.pt
+*.safetensors
+
+# Documentation (optional, if you have huge documents that don't need to be tracked)
+# data/
